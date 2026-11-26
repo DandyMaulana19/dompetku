@@ -108,7 +108,7 @@ export function TransactionsPage() {
               className="!mb-6"
             >
               {items.map((t) => (
-                <TransactionItem key={t.id} t={t} cats={catMap} wallets={walletMap} />
+                <TransactionItem key={t.id} t={t} cats={catMap} wallets={walletMap} showTimes />
               ))}
             </Group>
           )

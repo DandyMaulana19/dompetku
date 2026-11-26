@@ -5,7 +5,7 @@ import { IconCheck } from '../../components/icons'
 import { Sheet } from '../../components/Sheet'
 import { AmountInput, Card, EmojiIcon, Group, InputRow, Row, Segmented, SelectRow } from '../../components/ui'
 import { db } from '../../lib/db'
-import { formatDay, todayStr } from '../../lib/dates'
+import { formatDateTime, formatDay, todayStr, wasEdited } from '../../lib/dates'
 import { deleteRow, saveRow } from '../../lib/repo'
 import type { TransactionType } from '../../lib/types'
 
@@ -23,6 +23,7 @@ export function TransactionForm() {
   const [toWalletId, setToWalletId] = useState('')
   const [date, setDate] = useState(todayStr())
   const [note, setNote] = useState('')
+  const [stamps, setStamps] = useState<{ created: string; updated: string } | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [picking, setPicking] = useState(false)
 
@@ -37,6 +38,7 @@ export function TransactionForm() {
       setToWalletId(t.to_wallet_id ?? '')
       setDate(t.date)
       setNote(t.note)
+      setStamps({ created: t.created_at, updated: t.updated_at })
       setLoaded(true)
     })
   }, [id, nav])
@@ -144,6 +146,13 @@ export function TransactionForm() {
         </Group>
 
         {error && <p className="-mt-5 mb-8 px-4 text-[13px] text-red">{error}</p>}
+
+        {stamps && (
+          <Group header="Riwayat catatan">
+            <Row title="Dibuat" value={formatDateTime(stamps.created)} />
+            <Row title="Terakhir diubah" value={wasEdited(stamps.created, stamps.updated) ? formatDateTime(stamps.updated) : 'Belum pernah'} />
+          </Group>
+        )}
 
         {id && (
           <Group>
