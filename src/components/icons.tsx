@@ -101,6 +101,19 @@ export const IconTag = (p: P) => (
     <circle cx="8" cy="8" r="1.3" />
   </svg>
 )
+export const IconEye = (p: P) => (
+  <svg {...base(p)}>
+    <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12" />
+    <circle cx="12" cy="12" r="3" />
+  </svg>
+)
+export const IconEyeOff = (p: P) => (
+  <svg {...base(p)}>
+    <path d="m4 4 16 16" />
+    <path d="M9.9 5.9A10 10 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-3.2 4M6.6 7.6A17 17 0 0 0 2.5 12S6 18.5 12 18.5a10 10 0 0 0 3.5-.7" />
+    <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" />
+  </svg>
+)
 export const IconGear = (p: P) => (
   <svg {...base(p)}>
     <circle cx="12" cy="12" r="3" />
