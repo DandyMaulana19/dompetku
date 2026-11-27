@@ -29,13 +29,32 @@ import { TipRow } from "../insights/InsightsPage";
 import { TransactionItem } from "../transactions/TransactionItem";
 import { WalletTile } from "../wallets/WalletsPage";
 
+const SHOW_BALANCE_KEY = "dompetku:show-balance";
+
+function readShowBalance(): boolean {
+  try {
+    return localStorage.getItem(SHOW_BALANCE_KEY) !== "0";
+  } catch {
+    return true;
+  }
+}
+
 export function DashboardPage() {
   const wallets = useWallets();
   const cats = useCategories();
   const txs = useTransactions();
   const budgets = useBudgets();
   const month = monthStr();
-  const [showBalance, setShowBalance] = useState(true);
+  const [showBalance, setShowBalance] = useState(readShowBalance);
+
+  function updateShowBalance(next: boolean) {
+    setShowBalance(next);
+    try {
+      localStorage.setItem(SHOW_BALANCE_KEY, next ? "1" : "0");
+    } catch {
+      /* storage unavailable */
+    }
+  }
 
   const balances = useMemo(() => computeBalances(wallets, txs), [wallets, txs]);
   const total = useMemo(() => totalBalance(wallets, txs), [wallets, txs]);
@@ -83,7 +102,7 @@ export function DashboardPage() {
           </p>
           <button
             type="button"
-            onClick={() => setShowBalance((v) => !v)}
+            onClick={() => updateShowBalance(!showBalance)}
             aria-label={showBalance ? "Sembunyikan saldo" : "Tampilkan saldo"}
             aria-pressed={!showBalance}
             className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-label-2 active:opacity-60"
